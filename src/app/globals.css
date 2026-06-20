@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+/* Enable dark: variants via next-themes .dark class on <html> */
+@variant dark (&:where(.dark, .dark *));
+
+/* ─── Gradient + animation utilities ────────────────────────── */
+@utility gradient-text {
+  background: linear-gradient(135deg, #6c63ff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@utility cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── Theme tokens ───────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* dark (default) */
+  --bg:        #07070f;
+  --bg-alt:    #0a0a14;
+  --card:      #111827;
+  --card-inner:#1a2035;
+  --text:      #f1f5f9;
+  --text-2:    #94a3b8;
+  --text-3:    #4b5563;
+  --divider:   #1f2937;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.light {
+  --bg:        #f8f8ff;
+  --bg-alt:    #eeeefc;
+  --card:      #ffffff;
+  --card-inner:#f3f3ff;
+  --text:      #1e1b4b;
+  --text-2:    #5b5a8a;
+  --text-3:    #9ca3af;
+  --divider:   #e5e7eb;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ─── Base ───────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: #6c63ff; border-radius: 3px; }
